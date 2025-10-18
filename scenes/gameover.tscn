@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://c47m1ypc4o4ah"]
+
+[ext_resource type="Script" uid="uid://cxgadp6walloq" path="res://scripts/gameover.gd" id="1_ncp31"]
+
+[node name="GameOverNode" type="Node2D"]
+script = ExtResource("1_ncp31")
+
+[node name="NovoJogoButton" type="Button" parent="."]
+offset_left = 384.0
+offset_top = 448.0
+offset_right = 768.0
+offset_bottom = 552.0
+theme_override_font_sizes/font_size = 36
+text = "Novo jogo"
+
+[node name="GameOverText" type="RichTextLabel" parent="."]
+offset_left = 288.0
+offset_top = 64.0
+offset_right = 864.0
+offset_bottom = 424.0
+bbcode_enabled = true
+text = "template"
+
+[connection signal="pressed" from="NovoJogoButton" to="." method="_on_novo_jogo_button_pressed"]

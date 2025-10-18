@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://jkt5dnrq8pd4"]
+
+[ext_resource type="Script" uid="uid://6v6welon16wx" path="res://scripts/tipo_inimigo.gd" id="1_brkpa"]
+
+[node name="InimigoRoot" type="Node2D"]
+script = ExtResource("1_brkpa")
+difficulty = null
+complexidade = null
+
+[node name="EquationText" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(200, 25)
+offset_left = -229.0
+offset_top = -15.0
+offset_right = 232.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "placeholder"
+horizontal_alignment = 1
+
+[node name="TimerToAttack" type="Timer" parent="."]
+wait_time = 2.526
+autostart = true
+
+[node name="BarraVidaControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_top = -29.0
+offset_bottom = -29.0
+
+[node name="BarraVida" type="ProgressBar" parent="BarraVidaControl"]
+unique_name_in_owner = true
+offset_left = -136.0
+offset_top = -16.0
+offset_right = 136.0
+offset_bottom = 11.0
+show_percentage = false

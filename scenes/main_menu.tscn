@@ -1,0 +1,71 @@
+[gd_scene load_steps=6 format=3 uid="uid://ermerl3ggc6t"]
+
+[ext_resource type="Script" uid="uid://dldbojxssm7wm" path="res://scripts/iniciarButton_facil.gd" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://63cu20w8gd1" path="res://scripts/main_menu.gd" id="1_wu84c"]
+[ext_resource type="Script" uid="uid://d3pm2xvb1nr1" path="res://scripts/iniciarButton_medio.gd" id="2_bqqt6"]
+[ext_resource type="Script" uid="uid://bteokxmhibrpw" path="res://scripts/iniciarButton_dificil.gd" id="3_wu84c"]
+
+[sub_resource type="SystemFont" id="SystemFont_wu84c"]
+font_names = PackedStringArray("Consolas")
+font_weight = 999
+
+[node name="MenuPrincipal" type="Node2D"]
+script = ExtResource("1_wu84c")
+
+[node name="TextoSelecionarDiff" type="RichTextLabel" parent="."]
+offset_left = 192.0
+offset_top = 336.0
+offset_right = 960.0
+offset_bottom = 480.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 21
+theme_override_font_sizes/normal_font_size = 26
+text = "Selecione uma dificuldade!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TituloJogo" type="RichTextLabel" parent="."]
+offset_left = 64.0
+offset_top = 40.0
+offset_right = 1088.0
+offset_bottom = 312.0
+theme_override_fonts/bold_font = SubResource("SystemFont_wu84c")
+theme_override_font_sizes/bold_font_size = 96
+bbcode_enabled = true
+text = "[b]Equação Maluca!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IniciarFacil" type="Button" parent="."]
+offset_left = 128.0
+offset_top = 456.0
+offset_right = 384.0
+offset_bottom = 560.0
+theme_override_font_sizes/font_size = 24
+text = "Dificuldade: FÁCIL
++ -"
+script = ExtResource("1_l6cm7")
+
+[node name="IniciarMedio" type="Button" parent="."]
+offset_left = 448.0
+offset_top = 456.0
+offset_right = 704.0
+offset_bottom = 560.0
+theme_override_font_sizes/font_size = 24
+text = "Dificuldade: MÉDIO
++ - x"
+script = ExtResource("2_bqqt6")
+
+[node name="IniciarDificil" type="Button" parent="."]
+offset_left = 768.0
+offset_top = 456.0
+offset_right = 1024.0
+offset_bottom = 560.0
+theme_override_font_sizes/font_size = 24
+text = "Dificuldade: DIFÍCIL
++ - x /"
+script = ExtResource("3_wu84c")
+
+[connection signal="pressed" from="IniciarFacil" to="IniciarFacil" method="_on_pressed"]
+[connection signal="pressed" from="IniciarMedio" to="IniciarMedio" method="_on_pressed"]
+[connection signal="pressed" from="IniciarDificil" to="IniciarDificil" method="_on_pressed"]

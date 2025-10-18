@@ -1,0 +1,89 @@
+[gd_scene load_steps=11 format=3 uid="uid://jkt5dnrq8pd4"]
+
+[ext_resource type="Script" uid="uid://6v6welon16wx" path="res://scripts/tipo_inimigo.gd" id="1_brkpa"]
+[ext_resource type="Texture2D" uid="uid://ddrmxkcfivyhw" path="res://particles/star_09.png" id="2_tfowl"]
+[ext_resource type="Texture2D" uid="uid://b3k41efansml" path="res://textures/Elements-01.png" id="3_rmlaq"]
+
+[sub_resource type="Curve" id="Curve_rmlaq"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 68.5393), 0.0, 0.0, 0, 0, Vector2(1, 100), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_rmlaq"]
+offsets = PackedFloat32Array(0.266667, 0.786667)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="Curve" id="Curve_14r01"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmlaq"]
+atlas = ExtResource("3_rmlaq")
+region = Rect2(146, 182, 1024, 440)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14r01"]
+atlas = ExtResource("3_rmlaq")
+region = Rect2(2626, 2566, 944, 128)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m33ro"]
+texture = SubResource("AtlasTexture_14r01")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rmlaq"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="InimigoRoot" type="Node2D"]
+script = ExtResource("1_brkpa")
+
+[node name="EnemyParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, 112)
+amount = 10
+texture = ExtResource("2_tfowl")
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 161.62
+initial_velocity_max = 161.62
+damping_min = 5.0
+damping_max = 5.0
+damping_curve = SubResource("Curve_rmlaq")
+color_ramp = SubResource("Gradient_rmlaq")
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_14r01")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -248.0
+offset_top = -64.0
+offset_right = 248.0
+offset_bottom = 32.0
+texture = SubResource("AtlasTexture_rmlaq")
+expand_mode = 1
+
+[node name="EquationText" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(200, 25)
+offset_left = -264.0
+offset_top = -24.0
+offset_right = 263.0
+offset_bottom = 7.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 20
+text = "placeholder"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerToAttack" type="Timer" parent="."]
+wait_time = 2.526
+autostart = true
+
+[node name="BarraVida" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+offset_left = -136.0
+offset_top = -56.0
+offset_right = 136.0
+offset_bottom = -29.0
+theme_override_styles/background = SubResource("StyleBoxTexture_m33ro")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rmlaq")
+show_percentage = false
+
+[connection signal="timeout" from="TimerToAttack" to="." method="_on_timer_to_attack_timeout"]

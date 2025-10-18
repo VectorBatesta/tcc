@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://b2hqxm0ynl1ta"]
+
+[ext_resource type="Texture2D" uid="uid://txhjl5u7ytxy" path="res://particles/star_08.png" id="1_6mvkl"]
+[ext_resource type="Script" uid="uid://crqmsctfs5p5" path="res://scripts/enemy_dead_particles.gd" id="2_bp0w6"]
+
+[sub_resource type="Curve" id="Curve_bp0w6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.0449438), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_fxgge"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, -0.101124), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="EnemyDeadParticles" type="CPUParticles2D"]
+emitting = false
+amount = 30
+texture = ExtResource("1_6mvkl")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 1000)
+initial_velocity_min = 223.11
+initial_velocity_max = 556.47
+scale_amount_min = 0.1
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_bp0w6")
+hue_variation_min = -0.4
+hue_variation_max = 0.34
+hue_variation_curve = SubResource("Curve_fxgge")
+script = ExtResource("2_bp0w6")
